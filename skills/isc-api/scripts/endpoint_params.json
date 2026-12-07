@@ -1,5 +1,5 @@
 {
-"_generated": "tools/build_references.py from sailpoint-oss/api-specs 1f5d866",
+"_generated": "tools/build_references.py from sailpoint-oss/api-specs 716489f",
 "endpoints": {
 "DELETE /access-model-metadata/v1/attributes/{key}": {
 "experimental": false,
@@ -29,8 +29,16 @@
 "experimental": false,
 "query": []
 },
+"DELETE /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}": {
+"experimental": true,
+"query": []
+},
 "DELETE /authorization/v1/custom-user-levels/{id}": {
 "experimental": true,
+"query": []
+},
+"DELETE /brandings/v1/default": {
+"experimental": false,
 "query": []
 },
 "DELETE /brandings/v1/{name}": {
@@ -159,6 +167,14 @@
 },
 "DELETE /identity-profiles/v1/{identity-profile-id}/lifecycle-states/{lifecycle-state-id}": {
 "experimental": false,
+"query": []
+},
+"DELETE /jit-activation-config/v1/notification/{configId}": {
+"experimental": true,
+"query": []
+},
+"DELETE /jit-activation-config/v1/ticket/{configId}": {
+"experimental": true,
 "query": []
 },
 "DELETE /launchers/v1/{launcherID}": {
@@ -347,10 +363,6 @@
 },
 "DELETE /sources/v1/{sourceId}/schemas/{schemaId}": {
 "experimental": false,
-"query": []
-},
-"DELETE /sources/v1/{sourceId}/subtypes/{technicalName}": {
-"experimental": true,
 "query": []
 },
 "DELETE /sources/v2/{sourceId}/provisioning-policies/{id}": {
@@ -905,7 +917,7 @@
 "query": []
 },
 "GET /access-request-config/v2": {
-"experimental": true,
+"experimental": false,
 "query": []
 },
 "GET /access-request-identity-metrics/v1/{identityId}/requested-objects/{requestedObjectId}/type/{type}": {
@@ -1165,6 +1177,14 @@
 "source.authoritative",
 "source.connectionType"
 ]
+},
+"GET /accounts/v1/account-request-config": {
+"experimental": true,
+"query": []
+},
+"GET /accounts/v1/account-requests/human-account-create/{accountRequestId}": {
+"experimental": true,
+"query": []
 },
 "GET /accounts/v1/search-attribute-config": {
 "experimental": false,
@@ -1426,6 +1446,27 @@
 "source.id",
 "owner.id"
 ]
+},
+"GET /accounts/v2/source-subtypes/{subtypeId}/human-config": {
+"experimental": true,
+"query": []
+},
+"GET /accounts/v2/sources/{sourceId}/subtypes": {
+"experimental": true,
+"limitMax": 250,
+"query": [
+"count",
+"limit",
+"offset",
+"sorters"
+],
+"sorters": [
+"sourceId"
+]
+},
+"GET /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}": {
+"experimental": true,
+"query": []
 },
 "GET /ai-access-request-recommendations/v1": {
 "experimental": true,
@@ -1917,6 +1958,10 @@
 },
 "GET /campaigns/v1/{id}/reports": {
 "experimental": false,
+"query": []
+},
+"GET /campaigns/v1/{id}/reports/{taskResultId}/download-url/{reportFormat}": {
+"experimental": true,
 "query": []
 },
 "GET /capabilities/v1": {
@@ -5126,6 +5171,16 @@
 "isNHI"
 ]
 },
+"GET /intelligence/v1/identities/{id}/capabilities": {
+"experimental": false,
+"limitMax": 250,
+"query": [
+"limit",
+"offset",
+"count",
+"type"
+]
+},
 "GET /intelligence/v1/identities/{id}/non-human-identity-ownership/{category}": {
 "experimental": false,
 "limitMax": 250,
@@ -5145,11 +5200,40 @@
 "count"
 ]
 },
+"GET /intelligence/v1/identities/{id}/risk-signals": {
+"experimental": false,
+"limitMax": 250,
+"query": [
+"limit",
+"offset",
+"count"
+]
+},
 "GET /intelligence/v1/response-actions/{id}/status": {
 "experimental": false,
 "query": []
 },
-"GET /jit-activation-config/v1/{configType}": {
+"GET /jit-activation-config/v1": {
+"experimental": true,
+"query": []
+},
+"GET /jit-activation-config/v1/notification": {
+"experimental": true,
+"query": []
+},
+"GET /jit-activation-config/v1/notification/{configId}": {
+"experimental": true,
+"query": []
+},
+"GET /jit-activation-config/v1/policy": {
+"experimental": true,
+"query": []
+},
+"GET /jit-activation-config/v1/ticket": {
+"experimental": true,
+"query": []
+},
+"GET /jit-activation-config/v1/ticket/{configId}": {
 "experimental": true,
 "query": []
 },
@@ -5876,6 +5960,20 @@
 "attributes": [
 "eq"
 ],
+"attributes.connectedServices.serviceName": [
+"in"
+],
+"attributes.hostname": [
+"eq",
+"ne",
+"in",
+"sw",
+"co",
+"isnull"
+],
+"attributes.owners": [
+"isnull"
+],
 "businessApplicationRefs.id": [
 "eq"
 ],
@@ -5922,9 +6020,11 @@
 ],
 "owners.primaryIdentity.name": [
 "eq",
+"ne",
 "in",
-"isnull",
-"pr"
+"sw",
+"co",
+"isnull"
 ],
 "owners.secondaryGovernanceGroup.id": [
 "eq",
@@ -5932,9 +6032,11 @@
 ],
 "owners.secondaryGovernanceGroup.name": [
 "eq",
+"ne",
 "in",
-"isnull",
-"pr"
+"sw",
+"co",
+"isnull"
 ],
 "owners.secondaryIdentity.id": [
 "eq",
@@ -5943,9 +6045,11 @@
 ],
 "owners.secondaryIdentity.name": [
 "eq",
+"ne",
 "in",
-"isnull",
-"pr"
+"sw",
+"co",
+"isnull"
 ],
 "risk.severity": [
 "eq",
@@ -5997,7 +6101,9 @@
 "created",
 "modified",
 "sessionCount",
-"suspiciousSessionCount"
+"suspiciousSessionCount",
+"attributes.hostname",
+"attributes.lastSeen"
 ]
 },
 "GET /machine-identities/v2/agent-counts": {
@@ -6355,6 +6461,10 @@
 "query": []
 },
 "GET /manual-discover-applications-template/v1": {
+"experimental": false,
+"query": []
+},
+"GET /mfa/v1/clear1/config": {
 "experimental": false,
 "query": []
 },
@@ -8507,10 +8617,7 @@
 "filters": {
 "classification": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"in"
 ],
 "created": [
 "gt",
@@ -8520,15 +8627,12 @@
 ],
 "displayName": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"sw"
 ],
 "id": [
 "eq",
-"ne",
-"in"
+"in",
+"sw"
 ],
 "modified": [
 "gt",
@@ -8538,64 +8642,45 @@
 ],
 "source.id": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"in"
 ],
 "targetId": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"in"
 ],
 "targetName": [
 "eq",
-"ne",
-"in",
-"sw",
-"co",
-"isnull"
+"sw"
 ],
 "targetType": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"in"
 ],
 "technicalName": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"sw"
 ],
 "type": [
 "eq",
-"ne",
-"in",
-"sw",
-"co"
+"in"
 ]
 },
 "limitMax": 250,
 "query": [
+"filters",
+"sorters",
 "sourceId",
 "effectiveSet",
 "targetType",
 "includeConfigs",
-"limit",
-"offset",
 "count",
-"filters",
-"sorters"
+"limit",
+"offset"
 ],
 "sorters": [
 "id",
-"technicalName",
 "displayName",
+"technicalName",
 "source.id",
 "targetType",
 "targetId",
@@ -8619,11 +8704,11 @@
 },
 "limitMax": 250,
 "query": [
-"limit",
-"offset",
-"count",
 "filters",
-"sorters"
+"sorters",
+"count",
+"limit",
+"offset"
 ],
 "sorters": [
 "targetType",
@@ -8827,10 +8912,6 @@
 "connectionType"
 ]
 },
-"GET /sources/v1/subtypes/{subtypeId}": {
-"experimental": true,
-"query": []
-},
 "GET /sources/v1/{id}": {
 "experimental": false,
 "query": []
@@ -8995,35 +9076,6 @@
 },
 "GET /sources/v1/{sourceId}/source-health": {
 "experimental": false,
-"query": []
-},
-"GET /sources/v1/{sourceId}/subtypes": {
-"experimental": true,
-"filters": {
-"displayName": [
-"eq",
-"sw"
-],
-"technicalName": [
-"eq",
-"sw"
-]
-},
-"limitMax": 250,
-"query": [
-"filters",
-"sorters",
-"count",
-"limit",
-"offset"
-],
-"sorters": [
-"displayName",
-"technicalName"
-]
-},
-"GET /sources/v1/{sourceId}/subtypes/{technicalName}": {
-"experimental": true,
 "query": []
 },
 "GET /sources/v2/{sourceId}/provisioning-policies": {
@@ -9799,12 +9851,24 @@
 "experimental": true,
 "query": []
 },
+"PATCH /accounts/v1/account-request-config": {
+"experimental": true,
+"query": []
+},
 "PATCH /accounts/v1/search-attribute-config/{name}": {
 "experimental": false,
 "query": []
 },
 "PATCH /accounts/v1/{id}": {
 "experimental": false,
+"query": []
+},
+"PATCH /accounts/v2/source-subtypes/{subtypeId}/human-config": {
+"experimental": true,
+"query": []
+},
+"PATCH /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}": {
+"experimental": true,
 "query": []
 },
 "PATCH /auth-org/v1/lockout-config": {
@@ -9915,7 +9979,15 @@
 "experimental": false,
 "query": []
 },
-"PATCH /jit-activation-config/v1/{configType}": {
+"PATCH /jit-activation-config/v1/notification/{configId}": {
+"experimental": true,
+"query": []
+},
+"PATCH /jit-activation-config/v1/policy": {
+"experimental": true,
+"query": []
+},
+"PATCH /jit-activation-config/v1/ticket/{configId}": {
 "experimental": true,
 "query": []
 },
@@ -10085,10 +10157,6 @@
 },
 "PATCH /sources/v1/{sourceId}/schemas/{schemaId}": {
 "experimental": false,
-"query": []
-},
-"PATCH /sources/v1/{sourceId}/subtypes/{technicalName}": {
-"experimental": true,
 "query": []
 },
 "PATCH /sources/v2/{sourceId}/provisioning-policies/{id}": {
@@ -10286,6 +10354,10 @@
 "experimental": false,
 "query": []
 },
+"POST /accounts/v1/account-requests/human-account-create": {
+"experimental": true,
+"query": []
+},
 "POST /accounts/v1/bulk-classify": {
 "experimental": true,
 "query": [
@@ -10320,6 +10392,10 @@
 },
 "POST /accounts/v1/{id}/unlock": {
 "experimental": false,
+"query": []
+},
+"POST /accounts/v2/sources/{sourceId}/subtypes": {
+"experimental": true,
 "query": []
 },
 "POST /ai-access-request-recommendations/v1/ignored-items": {
@@ -10998,7 +11074,27 @@
 "experimental": false,
 "query": []
 },
+"POST /jit-activation-config/v1/notification": {
+"experimental": true,
+"query": []
+},
+"POST /jit-activation-config/v1/ticket": {
+"experimental": true,
+"query": []
+},
+"POST /jit-activation-config/v1/ticket/validate-reference": {
+"experimental": true,
+"query": []
+},
+"POST /jit-activation-config/v1/ticket/{configId}/test-connection": {
+"experimental": true,
+"query": []
+},
 "POST /jit-activations/v1/activate": {
+"experimental": true,
+"query": []
+},
+"POST /jit-activations/v1/cancel": {
 "experimental": true,
 "query": []
 },
@@ -11023,10 +11119,6 @@
 "query": []
 },
 "POST /machine-accounts/v1/bulk-enable": {
-"experimental": true,
-"query": []
-},
-"POST /machine-accounts/v1/bulk-reload": {
 "experimental": true,
 "query": []
 },
@@ -11070,6 +11162,14 @@
 "experimental": true,
 "query": []
 },
+"POST /machine-identities/v1/bulk-delete": {
+"experimental": true,
+"query": []
+},
+"POST /machine-identities/v1/bulk-update": {
+"experimental": true,
+"query": []
+},
 "POST /machine-identities/v1/lifecycle-actions/{requestId}/cancel": {
 "experimental": true,
 "query": []
@@ -11079,14 +11179,6 @@
 "query": []
 },
 "POST /machine-identities/v2": {
-"experimental": true,
-"query": []
-},
-"POST /machine-identities/v2/bulk-delete": {
-"experimental": true,
-"query": []
-},
-"POST /machine-identities/v2/bulk-update": {
 "experimental": true,
 "query": []
 },
@@ -11572,10 +11664,6 @@
 "experimental": false,
 "query": []
 },
-"POST /sources/v1/{sourceId}/subtypes": {
-"experimental": true,
-"query": []
-},
 "POST /sources/v1/{sourceId}/upload-connector-file": {
 "experimental": false,
 "query": []
@@ -11761,7 +11849,7 @@
 "query": []
 },
 "PUT /access-request-config/v2": {
-"experimental": true,
+"experimental": false,
 "query": []
 },
 "PUT /accounts/v1/{id}": {
@@ -11865,6 +11953,10 @@
 "query": []
 },
 "PUT /managed-clusters/v1/{id}/log-config": {
+"experimental": false,
+"query": []
+},
+"PUT /mfa/v1/clear1/config": {
 "experimental": false,
 "query": []
 },
